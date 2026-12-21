@@ -208,6 +208,7 @@
         <div class="version-tag">
            
             <a href="https://x.com/doriantsumtsum" target="_blank" rel="noopener noreferrer">𝕏 @doriantsumtsum</a>
+            <a href="https://himazin-github.github.io/tsumtsum-kanbai-checker/">ツムツム完売チェッカー</a>
             <div class="lang-toggle">
                 <button class="lang-btn active" onclick="setLang('ja')">JP</button>
                 <button class="lang-btn" onclick="setLang('en')">EN</button>
@@ -286,12 +287,6 @@
     </div>
 
 
-    <section class="seo-text" style="width:100%;max-width:1120px;box-sizing:border-box;padding:14px 10px 22px;font-size:13px;line-height:1.8;">
-        <h2 style="font-size:16px;margin:8px 0;">ツムツムのコイン効率計算について</h2>
-        <p>このツールでは、LINEディズニー ツムツムのプレイ結果（獲得コイン枚数とプレイ時間）から、1分あたりのコイン効率を計算できます。コインアイテムの1.3倍補正と、5→4・ボム・タイムなど使用アイテムのコスト差し引きに対応しているため、アイテム込みの実質的なコイン稼ぎ効率を比較できます。</p>
-        <p>計算結果はツム名・スキルレベル・使用アイテムと一緒に表へ保存でき、効率順の並び替え、画像保存、HTML保存と読み込みにも対応しています。データはブラウザ内に保存されます。</p>
-        <p>プレミアムBOXやセレクトBOXの完売に必要なコイン数を調べたい場合は、<a href="https://himazin-github.github.io/tsumtsum-kanbai-checker/">ツムツム完売チェッカー</a>も使えます。</p>
-    </section>
 
     <div class="import-modal" id="import-modal" role="dialog" aria-modal="true" aria-labelledby="import-title">
         <div class="import-card">
@@ -592,7 +587,7 @@
                     <td style="text-align:left; padding:2px;">${d.name}</td>
                     <td>${d.sl}</td>
                     <td>${d.item}</td>
-                    <td>${d.playCnt}</td>
+                    <td>${d.playCnt ?? "-"}</td>
                     <td style="font-weight:bold">${d.eff.toLocaleString()}</td>
                     <td style="color:#00a0e9;">${d.avgCoins.toLocaleString()}</td>`;
             });
