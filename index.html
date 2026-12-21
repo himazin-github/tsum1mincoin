@@ -122,6 +122,14 @@
             #targetTable th:nth-child(1) { width: 36px !important; white-space: nowrap; }
             #targetTable th:nth-child(2) { width: 64px !important; }
             #targetTable td:nth-child(1) { white-space: nowrap; }
+            #targetTable { width: min(100%, 690px); }
+            #targetTable th:nth-child(3) { width: 170px !important; }
+            #targetTable th:nth-child(4) { width: 58px !important; white-space: nowrap; }
+            #targetTable th:nth-child(5) { width: 108px !important; }
+            #targetTable th:nth-child(6) { width: 52px !important; white-space: nowrap; }
+            #targetTable th:nth-child(7) { width: 88px !important; white-space: nowrap; }
+            #targetTable th:nth-child(8) { width: 88px !important; white-space: nowrap; }
+            #targetTable td:nth-child(3) { text-align: left; padding-left: 8px; }
             .play-selector label { white-space: nowrap; }
             .item-node span { font-size: 12px; }
             .item-node small { font-size: 10px; }
@@ -279,9 +287,9 @@
                             <th style="width:15px">No</th>
                             <th style="width:40px" id="th-img">画像</th>
                             <th id="th-name">ツム名</th>
-                            <th style="width:18px">SL</th>
+                            <th style="width:36px" id="th-skill">スキル</th>
                             <th style="width:55px">ITEM</th>
-                            <th style="width:25px" id="th-plays">回</th>
+                            <th style="width:36px" id="th-plays">回数</th>
                             <th style="width:48px" id="th-eff">枚/分</th>
                             <th style="width:48px" id="th-avg">平均</th>
                         </tr>
@@ -350,7 +358,8 @@
                 clearBtn: 'データ全消去',
                 thImg: '画像',
                 thName: 'ツム名',
-                thPlays: '回',
+                thSkill: 'スキル',
+                thPlays: '回数',
                 thEff: '枚/分',
                 thAvg: '平均',
                 alertNoData: 'データを入れてください',
@@ -400,6 +409,7 @@
                 clearBtn: 'Clear All',
                 thImg: 'Img',
                 thName: 'Name',
+                thSkill: 'Skill',
                 thPlays: 'Plays',
                 thEff: 'coins/m',
                 thAvg: 'Avg',
@@ -470,6 +480,7 @@
             document.getElementById('clear-btn').textContent = L('clearBtn');
             document.getElementById('th-img').textContent = L('thImg');
             document.getElementById('th-name').textContent = L('thName');
+            document.getElementById('th-skill').textContent = L('thSkill');
             document.getElementById('th-plays').textContent = L('thPlays');
             document.getElementById('th-eff').textContent = L('thEff');
             document.getElementById('th-avg').textContent = L('thAvg');
@@ -823,7 +834,7 @@
         document.getElementById('excel-btn').addEventListener('click', () => {
             const d = JSON.parse(localStorage.getItem('tsumData') || '[]');
             if(!d.length) return alert(t('alertNoRows'));
-            let html = `<html><head><meta charset="utf-8"><style>table{border-collapse:collapse;width:100%;font-family:sans-serif;}th,td{border:1px solid #ccc;padding:8px;text-align:center;}th{background:#ffcf00;}img{width:64px;height:64px;object-fit:cover;border-radius:5px;}</style></head><body><h2>${t('title')}</h2><table border="1"><tr><th>No</th><th>${t('thImg')}</th><th>${t('thName')}</th><th>SL</th><th>ITEM</th><th>${t('thPlays')}</th><th>${t('thEff')}</th><th>${t('thAvg')}</th></tr>${d.map((val, i) => `<tr><td>${i+1}</td><td>${val.imgData ? `<img src="${val.imgData}">` : '-'}</td><td>${val.name}</td><td>${val.sl}</td><td>${val.item}</td><td>${val.playCnt}</td><td>${val.eff.toLocaleString()}</td><td>${val.avgCoins.toLocaleString()}</td></tr>`).join('')}</table></body></html>`;
+            let html = `<html><head><meta charset="utf-8"><style>table{border-collapse:collapse;width:100%;font-family:sans-serif;}th,td{border:1px solid #ccc;padding:8px;text-align:center;}th{background:#ffcf00;}img{width:64px;height:64px;object-fit:cover;border-radius:5px;}</style></head><body><h2>${t('title')}</h2><table border="1"><tr><th>No</th><th>${t('thImg')}</th><th>${t('thName')}</th><th>${t('thSkill')}</th><th>ITEM</th><th>${t('thPlays')}</th><th>${t('thEff')}</th><th>${t('thAvg')}</th></tr>${d.map((val, i) => `<tr><td>${i+1}</td><td>${val.imgData ? `<img src="${val.imgData}">` : '-'}</td><td>${val.name}</td><td>${val.sl}</td><td>${val.item}</td><td>${val.playCnt}</td><td>${val.eff.toLocaleString()}</td><td>${val.avgCoins.toLocaleString()}</td></tr>`).join('')}</table></body></html>`;
             const blob = new Blob([html], {type:'text/html'});
             const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
             if (isIOS) {
