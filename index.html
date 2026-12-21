@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ツムツム効率計算ツール | Ver 1.5.0</title>
+    <title>ツムツム効率計算ツール | Ver 1.6.0</title>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&display=swap" rel="stylesheet">
@@ -53,6 +53,7 @@
         #download-btn { background: #4caf50; color: white; box-shadow: 0 4px 0 #388e3c; }
         .extra-btns { display: flex; gap: 5px; margin-top: 5px; }
         #excel-btn { background: #217346; color: white; box-shadow: 0 4px 0 #154c2e; flex: 1; padding: 8px; font-size: 12px; }
+        #import-btn { background: #7e57c2; color: white; box-shadow: 0 4px 0 #5e35b1; flex: 1; padding: 8px; font-size: 12px; }
         #clear-btn { background: #e74c3c; color: white; box-shadow: 0 4px 0 #c0392b; flex: 1; padding: 8px; font-size: 12px; }
         
         .table-wrap { width: 100%; overflow-x: auto; margin-top: 10px; }
@@ -80,6 +81,17 @@
         .game8-choice img { width: 54px; height: 54px; max-width: 100%; object-fit: cover; border-radius: 8px; display: block; margin: 0 auto 4px; }
         .game8-credit { font-size: 10px; color: #8d6e63; margin-top: 8px; text-align: right; }
         .game8-credit a { color: #8d6e63; }
+        .import-modal { display: none; position: fixed; inset: 0; z-index: 101; background: rgba(0,0,0,.45); padding: 12px; box-sizing: border-box; }
+        .import-modal.open { display: flex; align-items: center; justify-content: center; }
+        .import-card { width: 100%; max-width: 420px; background: #fff; border-radius: 15px; padding: 16px; box-sizing: border-box; }
+        .import-card strong { font-size: 15px; }
+        #import-message { font-size: 13px; margin: 10px 0; line-height: 1.6; }
+        .import-actions { display: flex; gap: 6px; }
+        .import-actions button { flex: 1; padding: 10px 4px; font-size: 13px; background: #eee; }
+        #import-replace { background: #00a0e9; color: #fff; }
+        body.simple .import-card { border: 1px solid #111; }
+        body.simple #import-replace { background: #fff; color: #111; border: 1px solid #111; }
+        body.simple .import-actions button { background: #fff; border: 1px solid #999; }
         .delete-btn-overlay { 
             position: absolute; top: -5px; right: -5px; 
             width: 16px; height: 16px; background: rgba(231, 76, 60, 0.9); 
@@ -140,7 +152,7 @@
         body.simple input[type="number"], body.simple input[type="text"], body.simple select { border: 1px solid #999; background: #fff; color: #111; }
         body.simple .info-row label { color: #333; }
         body.simple button { color: #111; }
-        body.simple #add-btn, body.simple #sort-btn, body.simple #download-btn, body.simple #excel-btn, body.simple #clear-btn { background: #fff; color: #111; border: 1px solid #111; }
+        body.simple #add-btn, body.simple #sort-btn, body.simple #download-btn, body.simple #excel-btn, body.simple #import-btn, body.simple #clear-btn { background: #fff; color: #111; border: 1px solid #111; }
         body.simple #sort-btn, body.simple #download-btn { background: #fff; color: #111; }
         body.simple #game8-btn { background: #fff; color: #111; border: 1px solid #111; }
         body.simple table { border: 1px solid #111; background: #fff; }
@@ -214,6 +226,8 @@
             <button id="download-btn" data-jp="画像で保存" data-en="Save as Image">画像で保存</button>
             <div class="extra-btns">
                 <button id="excel-btn" data-jp="HTML保存" data-en="Save HTML" style="flex:1; padding:8px; font-size:12px;">HTML保存</button>
+                <button id="import-btn" style="flex:1; padding:8px; font-size:12px;">HTML読込</button>
+                <input type="file" id="import-file" accept=".html,.htm,text/html" style="display:none">
                 <button id="clear-btn" data-jp="データ全消去" data-en="Clear All" style="flex:1; padding:8px; font-size:12px;">データ全消去</button>
             </div>
         </div>
@@ -239,6 +253,18 @@
         </div>
     </div>
 
+    <div class="import-modal" id="import-modal" role="dialog" aria-modal="true" aria-labelledby="import-title">
+        <div class="import-card">
+            <strong id="import-title">HTML読込</strong>
+            <div id="import-message"></div>
+            <div class="import-actions">
+                <button type="button" id="import-replace">置き換え</button>
+                <button type="button" id="import-append">追加</button>
+                <button type="button" id="import-cancel">キャンセル</button>
+            </div>
+        </div>
+    </div>
+
     <div class="game8-modal" id="game8-modal" role="dialog" aria-modal="true" aria-labelledby="game8-title">
         <div class="game8-card">
             <div class="game8-head"><strong id="game8-title">Game8画像から選ぶ</strong><button type="button" id="game8-close">閉じる</button></div>
@@ -260,6 +286,7 @@
         let game8LoadPromise = null;
         let selectedGame8Name = '';
         let selectedGame8Image = '';
+        let pendingImportData = null;
 
         // ---- Translation dictionary ----
         const LANG = {
@@ -304,6 +331,14 @@
                 game8None: '見つかりませんでした',
                 uiNormal: '通常',
                 uiSimple: 'シンプル',
+                importBtn: 'HTML読込',
+                importTitle: 'HTML読込',
+                importReplace: '置き換え',
+                importAppend: '追加',
+                importCancel: 'キャンセル',
+                importMessage: '件のデータを読み込みます。現在のデータを置き換えますか、それとも追加しますか？',
+                importNone: '読み込めるデータがありませんでした',
+                importDone: '件読み込みました',
             },
             en: {
                 title: 'Tsum Efficiency Calculator',
@@ -346,6 +381,14 @@
                 game8None: 'No matches',
                 uiNormal: 'Normal',
                 uiSimple: 'Simple',
+                importBtn: 'Load HTML',
+                importTitle: 'Load HTML',
+                importReplace: 'Replace',
+                importAppend: 'Append',
+                importCancel: 'Cancel',
+                importMessage: ' rows found. Replace current data or append to it?',
+                importNone: 'No readable data found',
+                importDone: ' rows loaded',
             }
         };
 
@@ -399,6 +442,11 @@
             document.getElementById('game8-search').placeholder = L('game8Search');
             document.getElementById('ui-normal').textContent = L('uiNormal');
             document.getElementById('ui-simple').textContent = L('uiSimple');
+            document.getElementById('import-btn').textContent = L('importBtn');
+            document.getElementById('import-title').textContent = L('importTitle');
+            document.getElementById('import-replace').textContent = L('importReplace');
+            document.getElementById('import-append').textContent = L('importAppend');
+            document.getElementById('import-cancel').textContent = L('importCancel');
 
             // Update timer buttons and placeholders in existing entry rows
             document.querySelectorAll('.timer-btn').forEach(btn => {
@@ -748,6 +796,77 @@
                 link.href = URL.createObjectURL(blob);
                 link.download = currentLang === 'ja' ? "ツム効率データ.html" : "tsum-efficiency.html";
                 link.click();
+            }
+        });
+
+
+        function parseImportedHtml(html) {
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const rows = Array.from(doc.querySelectorAll('table tr'));
+            const number = text => {
+                const value = parseInt(String(text || '').replace(/[^0-9-]/g, ''), 10);
+                return Number.isFinite(value) ? value : 0;
+            };
+            return rows.map(row => {
+                const cells = Array.from(row.querySelectorAll('td'));
+                if (cells.length < 8) return null;
+                const img = cells[1].querySelector('img');
+                const name = cells[2].textContent.trim() || '---';
+                const eff = number(cells[6].textContent);
+                return {
+                    name,
+                    sl: cells[3].textContent.trim() || '6',
+                    item: cells[4].textContent.trim(),
+                    eff,
+                    avgCoins: number(cells[7].textContent),
+                    playCnt: number(cells[5].textContent),
+                    imgData: img ? img.getAttribute('src') : null
+                };
+            }).filter(row => row && (row.name !== '---' || row.eff));
+        }
+
+        function finishImport(replace) {
+            if (!pendingImportData) return;
+            const current = replace ? [] : JSON.parse(localStorage.getItem('tsumData') || '[]');
+            const merged = current.concat(pendingImportData);
+            localStorage.setItem('tsumData', JSON.stringify(merged));
+            const count = pendingImportData.length;
+            pendingImportData = null;
+            document.getElementById('import-modal').classList.remove('open');
+            renderTable();
+            alert(count + t('importDone'));
+        }
+
+        document.getElementById('import-btn').addEventListener('click', () => {
+            document.getElementById('import-file').click();
+        });
+        document.getElementById('import-file').addEventListener('change', async event => {
+            const file = event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+            try {
+                pendingImportData = parseImportedHtml(await file.text());
+            } catch (e) {
+                pendingImportData = [];
+            }
+            if (!pendingImportData.length) {
+                pendingImportData = null;
+                alert(t('importNone'));
+                return;
+            }
+            document.getElementById('import-message').textContent = pendingImportData.length + t('importMessage');
+            document.getElementById('import-modal').classList.add('open');
+        });
+        document.getElementById('import-replace').addEventListener('click', () => finishImport(true));
+        document.getElementById('import-append').addEventListener('click', () => finishImport(false));
+        document.getElementById('import-cancel').addEventListener('click', () => {
+            pendingImportData = null;
+            document.getElementById('import-modal').classList.remove('open');
+        });
+        document.getElementById('import-modal').addEventListener('click', event => {
+            if (event.target.id === 'import-modal') {
+                pendingImportData = null;
+                event.target.classList.remove('open');
             }
         });
 
