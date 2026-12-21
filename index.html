@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ツムツム効率計算ツール | Ver 1.4.0</title>
+    <title>ツムツム効率計算ツール | Ver 1.5.0</title>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&display=swap" rel="stylesheet">
@@ -88,6 +88,71 @@
             cursor: pointer; font-weight: bold; box-shadow: 0 1px 3px rgba(0,0,0,0.3);
             touch-action: manipulation;
         }
+
+        /* UI mode toggle */
+        .ui-toggle { display: flex; align-items: center; gap: 3px; background: #fff; border: 2px solid var(--tsum-brown); border-radius: 20px; padding: 2px 4px; margin-left: auto; }
+        .ui-btn { background: none; border: none; padding: 2px 8px; border-radius: 15px; font-size: 11px; font-weight: bold; cursor: pointer; color: #aaa; margin: 0; width: auto; }
+        .ui-btn.active { background: var(--tsum-yellow); color: var(--tsum-brown); }
+
+        /* PC layout */
+        @media (min-width: 900px) {
+            body { padding: 18px; }
+            h1 { font-size: 24px; margin: 14px 0; }
+            .main-container { max-width: 1120px; padding: 16px; display: grid; grid-template-columns: 430px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+            .version-tag { grid-column: 1 / -1; }
+            .calc-header { grid-column: 1 / -1; font-size: 18px; padding: 12px; }
+            .item-selection-grid { grid-column: 1; }
+            .input-card { grid-column: 1; }
+            .table-wrap { grid-column: 2; grid-row: 3 / span 2; margin-top: 0; position: sticky; top: 16px; }
+            #entries-container { max-height: 320px; }
+            th, td { font-size: 13px; padding: 8px 4px; }
+            .thumb-container { width: 48px; height: 48px; }
+            .item-node span { font-size: 12px; }
+            .item-node small { font-size: 10px; }
+        }
+
+        /* Simple UI mode: normal font, black and white, square corners */
+        body.simple { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: #f2f2f2; color: #111; }
+        body.simple *, body.simple *::before, body.simple *::after { border-radius: 0 !important; box-shadow: none !important; }
+        body.simple h1 { color: #111; }
+        body.simple .main-container { background: #fff; border: 1px solid #111; }
+        body.simple .version-tag, body.simple .version-tag a { color: #444; }
+        body.simple .lang-toggle, body.simple .ui-toggle { border: 1px solid #111; background: #fff; }
+        body.simple .lang-btn, body.simple .ui-btn { color: #777; }
+        body.simple .lang-btn.active, body.simple .ui-btn.active { background: #111; color: #fff; }
+        body.simple .calc-header { background: #111; color: #fff; border: 1px solid #111; }
+        body.simple .item-selection-grid { background: #fff; border: 1px solid #111; }
+        body.simple .item-node { background: #fff; border: 1px solid #999; }
+        body.simple .item-node span { color: #111; }
+        body.simple .item-node small { color: #fff; background: #666; }
+        body.simple .item-node.active { background: #111; border-color: #111; }
+        body.simple .item-node.active span { color: #fff; }
+        body.simple .item-node.active small { background: #444; }
+        body.simple .input-card { background: #fff; border: 1px solid #ccc; }
+        body.simple .mode-btn { background: #fff; border: 1px solid #999; color: #111; }
+        body.simple .mode-btn.active { background: #111; border-color: #111; color: #fff; }
+        body.simple .play-selector { border-bottom: 1px solid #111; }
+        body.simple #entries-container { border-color: #ccc; }
+        body.simple .entry-row { border-bottom-color: #ddd; }
+        body.simple .entry-num { color: #666; }
+        body.simple .timer-btn { background: #fff; border: 1px solid #999; color: #111; }
+        body.simple .timer-btn.active { background: #111; color: #fff; border-color: #111; }
+        body.simple input[type="number"], body.simple input[type="text"], body.simple select { border: 1px solid #999; background: #fff; color: #111; }
+        body.simple .info-row label { color: #333; }
+        body.simple button { color: #111; }
+        body.simple #add-btn, body.simple #sort-btn, body.simple #download-btn, body.simple #excel-btn, body.simple #clear-btn { background: #111; color: #fff; border: 1px solid #111; }
+        body.simple #sort-btn, body.simple #download-btn { background: #fff; color: #111; }
+        body.simple #game8-btn { background: #fff; color: #111; border: 1px solid #111; }
+        body.simple table { border: 1px solid #111; background: #fff; }
+        body.simple th { background: #111; color: #fff; border: 1px solid #111; }
+        body.simple td { border-color: #ccc; color: #111 !important; }
+        body.simple .tsum-thumb { border-color: #ccc; }
+        body.simple .delete-btn-overlay { background: #111; border-color: #fff; }
+        body.simple .game8-card { border: 1px solid #111; }
+        body.simple .game8-choice { background: #fff; border: 1px solid #ccc; }
+        body.simple .game8-choice:active { background: #eee; border-color: #111; }
+        body.simple #game8-close { background: #fff; border: 1px solid #999; }
+        body.simple #game8-status, body.simple .game8-credit, body.simple .game8-credit a { color: #555; }
     </style>
 </head>
 <body>
@@ -101,6 +166,10 @@
             <div class="lang-toggle">
                 <button class="lang-btn active" onclick="setLang('ja')">JP</button>
                 <button class="lang-btn" onclick="setLang('en')">EN</button>
+            </div>
+            <div class="ui-toggle" role="group" aria-label="UI mode">
+                <button class="ui-btn active" id="ui-normal" onclick="setUiMode('normal')">通常</button>
+                <button class="ui-btn" id="ui-simple" onclick="setUiMode('simple')">シンプル</button>
             </div>
         </div>
         <div class="calc-header"><span id="lbl-avg-eff">平均効率</span>: <span id="calc-result">0</span> <span id="lbl-unit">枚/分</span></div>
@@ -233,6 +302,8 @@
                 game8Count: '件',
                 game8More: '検索で絞り込んでください',
                 game8None: '見つかりませんでした',
+                uiNormal: '通常',
+                uiSimple: 'シンプル',
             },
             en: {
                 title: 'Tsum Efficiency Calculator',
@@ -273,11 +344,21 @@
                 game8Count: ' results',
                 game8More: 'Search to narrow down',
                 game8None: 'No matches',
+                uiNormal: 'Normal',
+                uiSimple: 'Simple',
             }
         };
 
         function t(key) {
             return LANG[currentLang][key] || key;
+        }
+
+        function setUiMode(mode) {
+            const simple = mode === 'simple';
+            document.body.classList.toggle('simple', simple);
+            document.getElementById('ui-normal').classList.toggle('active', !simple);
+            document.getElementById('ui-simple').classList.toggle('active', simple);
+            try { localStorage.setItem('tsumUiMode', simple ? 'simple' : 'normal'); } catch (e) {}
         }
 
         function setLang(lang) {
@@ -316,6 +397,8 @@
             document.getElementById('game8-title').textContent = L('game8Title');
             document.getElementById('game8-close').textContent = L('game8Close');
             document.getElementById('game8-search').placeholder = L('game8Search');
+            document.getElementById('ui-normal').textContent = L('uiNormal');
+            document.getElementById('ui-simple').textContent = L('uiSimple');
 
             // Update timer buttons and placeholders in existing entry rows
             document.querySelectorAll('.timer-btn').forEach(btn => {
@@ -677,6 +760,7 @@
             d.sort((a,b) => b.eff - a.eff); localStorage.setItem('tsumData', JSON.stringify(d)); renderTable();
         });
 
+        setUiMode(localStorage.getItem('tsumUiMode') === 'simple' ? 'simple' : 'normal');
         generateEntryRows();
         renderTable();
     </script>
