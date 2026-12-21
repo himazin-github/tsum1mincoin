@@ -635,7 +635,7 @@
                     <td>${i+1}</td>
                     <td>
                         <div class="thumb-container">
-                            <img src="${d.imgData||''}" class="tsum-thumb">
+                            ${d.imgData ? `<img src="${d.imgData}" class="tsum-thumb">` : '<div class="tsum-thumb" style="background:#f5f5f5"></div>'}
                             <div class="delete-btn-overlay" onclick="deleteItem(${i})">✕</div>
                         </div>
                     </td>
