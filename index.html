@@ -63,7 +63,7 @@
         th { background: var(--tsum-yellow); color: var(--tsum-brown); border-bottom: 2px solid var(--tsum-brown); }
         
         .thumb-container { position: relative; width: 35px; height: 35px; margin: auto; }
-        .tsum-thumb { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 5px; border: 1px solid #eee; }
+        .tsum-thumb { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 5px; border: none; }
         #game8-btn { background: #fff; color: var(--tsum-brown); border: 2px solid var(--tsum-yellow); box-shadow: 0 3px 0 #d9a400; padding: 9px; font-size: 13px; }
         .selected-image { display: none; align-items: center; gap: 8px; margin-top: 7px; font-size: 12px; font-weight: bold; }
         .selected-image img { width: 42px; height: 42px; object-fit: cover; border-radius: 8px; border: 1px solid #eee; }
@@ -112,13 +112,17 @@
             h1 { font-size: 24px; margin: 14px 0; }
             .main-container { max-width: 1120px; padding: 16px; display: grid; grid-template-columns: 430px minmax(0, 1fr); column-gap: 16px; align-items: start; }
             .version-tag { grid-column: 1 / -1; }
-            .calc-header { grid-column: 1 / -1; font-size: 18px; padding: 12px; }
+            .calc-header { grid-column: 1; font-size: 18px; padding: 12px; margin-bottom: 0; }
             .item-selection-grid { grid-column: 1; }
             .input-card { grid-column: 1; }
-            .table-wrap { grid-column: 2; grid-row: 3 / span 2; margin-top: 0; position: sticky; top: 16px; }
+            .table-wrap { grid-column: 2; grid-row: 2 / span 3; margin-top: 0; position: sticky; top: 16px; }
             #entries-container { max-height: 320px; }
             th, td { font-size: 13px; padding: 8px 4px; }
             .thumb-container { width: 48px; height: 48px; }
+            #targetTable th:nth-child(1) { width: 36px !important; white-space: nowrap; }
+            #targetTable th:nth-child(2) { width: 64px !important; }
+            #targetTable td:nth-child(1) { white-space: nowrap; }
+            .play-selector label { white-space: nowrap; }
             .item-node span { font-size: 12px; }
             .item-node small { font-size: 10px; }
         }
@@ -158,8 +162,7 @@
         body.simple table { border: 1px solid #111; background: #fff; }
         body.simple th { background: #f2f2f2; color: #111; border: 1px solid #999; }
         body.simple td { border-color: #ccc; color: #111 !important; }
-        body.simple .tsum-thumb { border-color: #ccc; }
-        body.simple .delete-btn-overlay { background: #fff; color: #111; border-color: #111; }
+                body.simple .delete-btn-overlay { background: #fff; color: #111; border-color: #111; }
         body.simple .game8-card { border: 1px solid #111; }
         body.simple .game8-choice { background: #fff; border: 1px solid #ccc; }
         body.simple .game8-choice:active { background: #eee; border-color: #111; }
