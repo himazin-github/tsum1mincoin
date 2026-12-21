@@ -168,6 +168,42 @@
         body.simple .game8-choice:active { background: #eee; border-color: #111; }
         body.simple #game8-close { background: #fff; border: 1px solid #999; }
         body.simple #game8-status, body.simple .game8-credit, body.simple .game8-credit a { color: #555; }
+
+        /* Simple UI: slightly modern */
+        body.simple { background: #f5f6f8; }
+        body.simple *, body.simple *::before, body.simple *::after { border-radius: revert !important; }
+        body.simple .main-container { border: 1px solid #e3e6ea; border-radius: 14px; box-shadow: 0 8px 28px rgba(15,23,42,.07); }
+        body.simple .lang-toggle, body.simple .ui-toggle { border: 1px solid #e3e6ea; border-radius: 999px; background: #f1f3f5; padding: 3px; }
+        body.simple .lang-btn, body.simple .ui-btn { border-radius: 999px; padding: 4px 10px; transition: background .15s, color .15s; }
+        body.simple .lang-btn.active, body.simple .ui-btn.active { background: #fff; color: #111; box-shadow: 0 1px 4px rgba(15,23,42,.14); }
+        body.simple .calc-header { border: 1px solid #e3e6ea; border-radius: 10px; background: #fafbfc; }
+        body.simple .item-selection-grid { border: 1px solid #e3e6ea; border-radius: 12px; background: #fafbfc; gap: 7px; }
+        body.simple .item-node { border: 1px solid #dfe3e8; border-radius: 10px; padding: 8px 4px; transition: background .15s, border-color .15s, transform .1s; }
+        body.simple .item-node:hover { border-color: #aeb6c0; }
+        body.simple .item-node:active { transform: scale(.98); }
+        body.simple .item-node.active { background: #eceff3; border-color: #111; }
+        body.simple .item-node small { border-radius: 999px; padding: 1px 7px; }
+        body.simple .input-card { border: 1px solid #e3e6ea; border-radius: 12px; }
+        body.simple .mode-btn { border-radius: 8px; transition: background .15s, border-color .15s; }
+        body.simple .mode-btn.active { background: #eceff3; }
+        body.simple #entries-container { border-radius: 10px; }
+        body.simple input[type="number"], body.simple input[type="text"], body.simple select { border: 1px solid #cfd6de; border-radius: 8px; transition: border-color .15s, box-shadow .15s; }
+        body.simple input[type="number"]:focus, body.simple input[type="text"]:focus, body.simple select:focus { outline: none; border-color: #111; box-shadow: 0 0 0 3px rgba(17,17,17,.10); }
+        body.simple button { border-radius: 9px; transition: background .15s, border-color .15s, transform .1s; }
+        body.simple button:hover { background: #f1f3f5; }
+        body.simple button:active { transform: translateY(1px); }
+        body.simple #add-btn { background: #eceff3; font-weight: 700; }
+        body.simple #add-btn:hover { background: #e0e5eb; }
+        body.simple table { border: 1px solid #dfe3e8; border-radius: 10px; overflow: hidden; }
+        body.simple th { background: #f7f8fa; border-color: #e3e6ea; color: #374151; }
+        body.simple td { border-color: #edf0f3; }
+        body.simple tbody tr:nth-child(even) td { background: #fafbfc; }
+        body.simple tbody tr:hover td { background: #f1f4f7; }
+        body.simple .tsum-thumb { border-radius: 8px; }
+        body.simple .delete-btn-overlay { border-radius: 50%; box-shadow: 0 1px 4px rgba(15,23,42,.18); }
+        body.simple .game8-card, body.simple .import-card { border-radius: 14px; box-shadow: 0 16px 44px rgba(15,23,42,.18); }
+        body.simple .game8-choice { border-radius: 10px; }
+        body.simple .game8-choice img { border-radius: 8px; }
     </style>
 </head>
 <body>
