@@ -198,6 +198,18 @@
         body.simple tbody tr:hover td { background: #f1f4f7; }
         body.simple .tsum-thumb { border-radius: 8px; }
         body.simple .delete-btn-overlay { border-radius: 50%; box-shadow: 0 1px 4px rgba(15,23,42,.18); }
+
+        /* Mobile layout fixes */
+        .version-tag { row-gap: 6px; }
+        .play-selector label { white-space: nowrap; }
+        .play-selector select { flex: 1; min-width: 0; }
+        .entry-row { display: grid; grid-template-columns: 15px minmax(0,1fr) 62px 62px 46px; }
+        .entry-row input, .entry-row select { min-width: 0; padding: 8px 4px; }
+        .timer-btn { width: 46px !important; }
+        @media (max-width: 520px) {
+            .version-tag { font-size: 10px; }
+            .ui-toggle { margin-left: 0; }
+        }
     </style>
 </head>
 <body>
