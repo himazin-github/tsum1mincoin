@@ -210,6 +210,10 @@
             .version-tag { font-size: 10px; }
             .ui-toggle { margin-left: 0; }
         }
+
+        .settings-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+        .settings-label { font-size: 11px; font-weight: bold; }
+        .settings-row .ui-toggle { margin-left: 0; }
     </style>
 </head>
 <body>
@@ -221,13 +225,17 @@
            
             <a href="https://x.com/doriantsumtsum" target="_blank" rel="noopener noreferrer">𝕏 @doriantsumtsum</a>
             <a href="https://himazin-github.github.io/tsumtsum-kanbai-checker/">ツムツム完売チェッカー</a>
-            <div class="lang-toggle">
-                <button class="lang-btn active" onclick="setLang('ja')">JP</button>
-                <button class="lang-btn" onclick="setLang('en')">EN</button>
-            </div>
-            <div class="ui-toggle" role="group" aria-label="UI mode">
-                <button class="ui-btn active" id="ui-normal" onclick="setUiMode('normal')">通常</button>
-                <button class="ui-btn" id="ui-simple" onclick="setUiMode('simple')">シンプル</button>
+            <div class="settings-row">
+                <span class="settings-label" id="lbl-lang">言語</span>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" onclick="setLang('ja')">JP</button>
+                    <button class="lang-btn" onclick="setLang('en')">EN</button>
+                </div>
+                <span class="settings-label">UI</span>
+                <div class="ui-toggle" role="group" aria-label="UI mode">
+                    <button class="ui-btn active" id="ui-normal" onclick="setUiMode('normal')">通常</button>
+                    <button class="ui-btn" id="ui-simple" onclick="setUiMode('simple')">シンプル</button>
+                </div>
             </div>
         </div>
         <div class="calc-header"><span id="lbl-avg-eff">平均効率</span>: <span id="calc-result">0</span> <span id="lbl-unit">枚/分</span></div>
@@ -358,6 +366,7 @@
                 modeDirect: '直接入力',
                 uiNormal: '通常',
                 uiSimple: 'シンプル',
+                langLabel: '言語',
                 importBtn: 'HTML読込',
                 importTitle: 'HTML読込',
                 importReplace: '置き換え',
@@ -401,6 +410,7 @@
                 modeDirect: 'Direct Input',
                 uiNormal: 'Normal',
                 uiSimple: 'Simple',
+                langLabel: 'Language',
                 importBtn: 'Load HTML',
                 importTitle: 'Load HTML',
                 importReplace: 'Replace',
@@ -459,6 +469,7 @@
             document.getElementById('mode-direct').textContent = L('modeDirect');
             document.getElementById('ui-normal').textContent = L('uiNormal');
             document.getElementById('ui-simple').textContent = L('uiSimple');
+            document.getElementById('lbl-lang').textContent = L('langLabel');
             document.getElementById('import-btn').textContent = L('importBtn');
             document.getElementById('import-title').textContent = L('importTitle');
             document.getElementById('import-replace').textContent = L('importReplace');
