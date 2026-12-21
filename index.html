@@ -418,7 +418,9 @@
                 playCnt = parseInt(document.getElementById('d-count').value)||0;
             }
 
-            const itemLabel = selectedItems.length > 0 ? selectedItems.join('+') : (currentLang === 'ja' ? 'なし' : 'none');
+            const itemOrder = ['5-4', 'coin', 'time', 'bomb'];
+            const orderedItems = itemOrder.filter(item => selectedItems.includes(item));
+            const itemLabel = orderedItems.length > 0 ? orderedItems.join('+') : (currentLang === 'ja' ? 'なし' : 'none');
 
             const imgF = document.getElementById('t-img').files[0];
             const save = (imgD) => {
