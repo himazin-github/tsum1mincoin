@@ -448,6 +448,12 @@
             try { localStorage.setItem('tsumUiMode', simple ? 'simple' : 'normal'); } catch (e) {}
         }
 
+        function updateHeaderLabels() {
+            const mobile = window.matchMedia('(max-width: 1099px)').matches;
+            document.getElementById('th-skill').textContent = (mobile && currentLang === 'ja') ? 'SL' : L('thSkill');
+            document.getElementById('th-plays').textContent = (mobile && currentLang === 'ja') ? '回' : L('thPlays');
+        }
+        window.addEventListener('resize', updateHeaderLabels);
         function setLang(lang) {
             currentLang = lang;
             document.documentElement.lang = lang;
@@ -475,8 +481,7 @@
             document.getElementById('clear-btn').textContent = L('clearBtn');
             document.getElementById('th-img').textContent = L('thImg');
             document.getElementById('th-name').textContent = L('thName');
-            document.getElementById('th-skill').textContent = L('thSkill');
-            document.getElementById('th-plays').textContent = L('thPlays');
+            updateHeaderLabels();
             document.getElementById('th-eff').textContent = L('thEff');
             document.getElementById('th-avg').textContent = L('thAvg');
             document.getElementById('mode-calc').textContent = L('modeCalc');
