@@ -228,6 +228,13 @@
             #targetTable th:nth-child(7) { width: 82px !important; white-space: nowrap; }
             #targetTable th:nth-child(8) { width: 82px !important; white-space: nowrap; }
         }
+
+        .table-scale-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; font-weight: bold; }
+        .table-scale-row input[type="range"] { flex: 1; }
+        #targetTable { --table-scale: 1; }
+        #targetTable th, #targetTable td { font-size: calc(13px * var(--table-scale)); }
+        #targetTable .thumb-container { width: calc(48px * var(--table-scale)); height: calc(48px * var(--table-scale)); }
+        @media (max-width: 1099px) { #targetTable { min-width: calc(660px * var(--table-scale)); } }
     </style>
 <!-- mobile-table-v2 -->
 </head>
@@ -300,7 +307,12 @@
             </div>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-scale-row">
+                <label for="table-scale" id="lbl-table-scale">表の大きさ</label>
+                <input type="range" id="table-scale" min="50" max="150" step="5" value="100">
+                <span id="table-scale-val">100%</span>
+            </div>
+            <div class="table-wrap">
             <div id="capture-area">
                 <table id="targetTable">
                     <thead>
@@ -382,6 +394,7 @@
                 uiNormal: '通常',
                 uiSimple: 'シンプル',
                 langLabel: '言語',
+                tableScale: '表の大きさ',
                 importBtn: 'HTML読込',
                 importTitle: 'HTML読込',
                 importReplace: '置き換え',
@@ -426,6 +439,7 @@
                 uiNormal: 'Normal',
                 uiSimple: 'Simple',
                 langLabel: 'Language',
+                tableScale: 'Table size',
                 importBtn: 'Load HTML',
                 importTitle: 'Load HTML',
                 importReplace: 'Replace',
@@ -455,6 +469,16 @@
             document.getElementById('th-plays').textContent = (mobile && currentLang === 'ja') ? '回' : L('thPlays');
         }
         window.addEventListener('resize', updateHeaderLabels);
+        function setTableScale(v) {
+            const scale = Math.min(150, Math.max(50, Number(v) || 100));
+            document.getElementById('targetTable').style.setProperty('--table-scale', scale / 100);
+            document.getElementById('table-scale').value = scale;
+            document.getElementById('table-scale-val').textContent = scale + '%';
+            localStorage.setItem('tsumTableScale', scale);
+        }
+        document.getElementById('table-scale').addEventListener('input', e => setTableScale(e.target.value));
+        setTableScale(localStorage.getItem('tsumTableScale') || 100);
+
         function setLang(lang) {
             currentLang = lang;
             document.documentElement.lang = lang;
@@ -490,6 +514,7 @@
             document.getElementById('ui-normal').textContent = L('uiNormal');
             document.getElementById('ui-simple').textContent = L('uiSimple');
             document.getElementById('lbl-lang').textContent = L('langLabel');
+            document.getElementById('lbl-table-scale').textContent = L('tableScale');
             document.getElementById('import-btn').textContent = L('importBtn');
             document.getElementById('import-title').textContent = L('importTitle');
             document.getElementById('import-replace').textContent = L('importReplace');
