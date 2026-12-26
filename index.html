@@ -73,6 +73,7 @@
         table { width: 100%; border-collapse: collapse; background: white; border: 2px solid var(--tsum-brown); table-layout: fixed; }
         th, td { border: 1px solid #ddd; padding: 6px 1px; text-align: center; font-size: 9px; font-weight: bold; word-break: break-all; }
         th { background: var(--tsum-yellow); color: var(--tsum-brown); border-bottom: 2px solid var(--tsum-brown); }
+        #targetTable td:nth-child(5) { word-break: normal; overflow-wrap: normal; }
         
         .thumb-container { position: relative; width: 35px; height: 35px; margin: auto; }
         .tsum-thumb { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 5px; border: none; }
@@ -234,6 +235,7 @@
             #targetTable { width: 100%; }
             #targetTable th, #targetTable td { font-size: 9px; padding: 3px 1px; white-space: nowrap; }
             #targetTable td:nth-child(3) { white-space: normal; }
+            #targetTable td:nth-child(5) { white-space: normal; word-break: normal; overflow-wrap: normal; }
             #targetTable .thumb-container { width: 32px; height: 32px; }
         }
     </style>
@@ -639,7 +641,7 @@
                     </td>
                     <td style="text-align:left; padding:2px;">${d.name}</td>
                     <td>${d.sl}</td>
-                    <td>${d.item}</td>
+                    <td>${String(d.item).replace(/\+/g, '+<wbr>')}</td>
                     <td>${d.playCnt ?? "-"}</td>
                     <td style="font-weight:bold">${d.eff.toLocaleString()}</td>
                     <td style="color:#00a0e9;">${d.avgCoins.toLocaleString()}</td>`;
