@@ -461,8 +461,8 @@
 
         function updateHeaderLabels() {
             const mobile = window.matchMedia('(max-width: 1099px)').matches;
-            document.getElementById('th-skill').textContent = (mobile && currentLang === 'ja') ? 'SL' : L('thSkill');
-            document.getElementById('th-plays').textContent = (mobile && currentLang === 'ja') ? '回' : L('thPlays');
+            document.getElementById('th-skill').textContent = (mobile && currentLang === 'ja') ? 'SL' : t('thSkill');
+            document.getElementById('th-plays').textContent = (mobile && currentLang === 'ja') ? '回' : t('thPlays');
         }
         window.addEventListener('resize', updateHeaderLabels);
         updateHeaderLabels();
